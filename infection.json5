@@ -1,0 +1,13 @@
+{
+    "$schema": "vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": [
+            "src"
+        ]
+    },
+    "staticAnalysisTool":"phpstan",
+    "staticAnalysisToolOptions": "--memory-limit=-1",
+    "mutators": {
+        "@default": true
+    }
+}

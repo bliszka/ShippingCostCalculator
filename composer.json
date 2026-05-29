@@ -1,0 +1,31 @@
+{
+  "name": "bliszka/shipping-cost-calculator",
+  "version": "0.1-dev",
+  "require": {
+    "php": "^8.5"
+  },
+  "require-dev": {
+    "escapestudios/symfony2-coding-standard": "^3.18",
+    "friendsofphp/php-cs-fixer": "^3.95",
+    "phpstan/phpstan": "^2.2",
+    "phpunit/phpunit": "^13.1",
+    "infection/infection": "^0.33.2"
+  },
+  "license": "proprietary",
+  "autoload": {
+    "psr-4": {
+      "Bliszka\\ShippingCostCalculator\\": "src/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Bartlomiej Liszka"
+    }
+  ],
+  "minimum-stability": "stable",
+  "config": {
+    "allow-plugins": {
+      "infection/extension-installer": true
+    }
+  }
+}

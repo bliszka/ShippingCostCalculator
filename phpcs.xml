@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="EasyLedger">
+    <description>EasyLedger Coding Standard - Symfony</description>
+    <file>src</file>
+    <file>tests</file>
+    <arg name="extensions" value="php"></arg>
+    <arg name="colors"></arg>
+    <arg value="sp"></arg>
+    <rule ref="Symfony">
+        <exclude name="Symfony.Commenting.License"></exclude>
+        <exclude name="Symfony.Commenting.ClassComment"></exclude>
+        <exclude name="Symfony.Commenting.FunctionComment"></exclude>
+        <exclude name="Symfony.Functions.Arguments.Invalid"></exclude>
+    </rule>
+</ruleset>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- https://phpunit.readthedocs.io/en/latest/configuration.html -->
+<phpunit
+  xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  bootstrap="tests/bootstrap.php"
+  cacheDirectory=".phpunit.cache"
+  executionOrder="depends,random"
+  resolveDependencies="true"
+  requireCoverageMetadata="true"
+  beStrictAboutCoverageMetadata="true"
+  beStrictAboutOutputDuringTests="true"
+  displayDetailsOnPhpunitDeprecations="true"
+  failOnPhpunitDeprecation="true"
+  failOnRisky="true"
+  failOnDeprecation="true"
+  failOnNotice="true"
+  failOnWarning="true"
+  shortenArraysForExportThreshold="10"
+  testdox="true"
+  testdoxSummary="true"
+  displayDetailsOnPhpunitNotices="true"
+  colors="true"
+>
+  <php>
+    <ini name="display_errors" value="1"></ini>
+    <ini name="error_reporting" value="-1"></ini>
+    <server force="true" name="APP_ENV" value="test"></server>
+    <env force="true" name="APP_ENV" value="test"></env>
+    <server name="SHELL_VERBOSITY" value="-1"></server>
+  </php>
+  <testsuites>
+    <testsuite name="Unit">
+      <directory>tests/Unit</directory>
+    </testsuite>
+  </testsuites>
+  <source
+    ignoreIndirectDeprecations="true"
+    ignoreSuppressionOfDeprecations="true"
+    restrictNotices="true"
+    restrictWarnings="true"
+  >
+    <include>
+      <directory>src</directory>
+    </include>
+    <deprecationTrigger>
+      <method>Doctrine\Deprecations\Deprecation::trigger</method>
+      <method>Doctrine\Deprecations\Deprecation::delegateTriggerToBackend</method>
+      <function>trigger_deprecation</function>
+    </deprecationTrigger>
+  </source>
+  <extensions></extensions>
+</phpunit>
