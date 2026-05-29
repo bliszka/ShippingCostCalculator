@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Bliszka\ShippingCostCalculator\Domain\Specification\Contract;
 
+use Bliszka\ShippingCostCalculator\Domain\Context\ContextInterface;
+
 interface CompositeSpecificationInterface
 {
     public function isSatisfiedBy(ContextInterface $context): bool;

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Bliszka\ShippingCostCalculator\Domain\Specification;
 
 use Bliszka\ShippingCostCalculator\Domain\Specification\Contract\CompositeSpecificationInterface;
-use Bliszka\ShippingCostCalculator\Domain\Specification\Contract\ContextInterface;
+use Bliszka\ShippingCostCalculator\Domain\Context\ContextInterface;
 
 final class OrSpecification extends AbstractCompositeSpecification
 {
