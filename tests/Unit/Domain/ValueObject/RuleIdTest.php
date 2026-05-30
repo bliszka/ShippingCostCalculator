@@ -22,7 +22,7 @@ final class RuleIdTest extends TestCase
     }
 
     #[Test]
-    public function itReturnsFalseWhenValuesEqual(): void
+    public function itReturnsFalseWhenValuesNotEqual(): void
     {
         $baseValue = RuleId::fromString('rule.one');
         $compareValue = RuleId::fromString('rule.two');
