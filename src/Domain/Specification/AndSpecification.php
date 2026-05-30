@@ -7,15 +7,39 @@ namespace Bliszka\ShippingCostCalculator\Domain\Specification;
 use Bliszka\ShippingCostCalculator\Domain\Context\ContextInterface;
 use Bliszka\ShippingCostCalculator\Domain\Specification\Contract\CompositeSpecificationInterface;
 
+/**
+ * @template TPayload of object
+ *
+ * @extends AbstractCompositeSpecification<TPayload>
+ */
 final class AndSpecification extends AbstractCompositeSpecification
 {
-    /** @var array<CompositeSpecificationInterface> */
+    /**
+     * @var array<CompositeSpecificationInterface<TPayload>>
+     */
     protected array $specifications = [];
 
-    public function __construct(
+    /**
+     * @param CompositeSpecificationInterface<TPayload> ...$specifications
+     *
+     * @return void
+     */
+    private function __construct(
         CompositeSpecificationInterface ...$specifications,
     ) {
         $this->specifications = $specifications;
+    }
+
+    /**
+     * @template T of object
+     *
+     * @param CompositeSpecificationInterface<T> ...$specifications
+     *
+     * @return static<T>
+     */
+    public static function create(CompositeSpecificationInterface ...$specifications): static
+    {
+        return new static(...$specifications);
     }
 
     public function isSatisfiedBy(ContextInterface $context): bool

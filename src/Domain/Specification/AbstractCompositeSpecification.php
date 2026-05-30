@@ -6,20 +6,25 @@ namespace Bliszka\ShippingCostCalculator\Domain\Specification;
 
 use Bliszka\ShippingCostCalculator\Domain\Specification\Contract\CompositeSpecificationInterface;
 
+/**
+ * @template TPayload of object
+ *
+ * @implements CompositeSpecificationInterface<TPayload>
+ */
 abstract class AbstractCompositeSpecification implements CompositeSpecificationInterface
 {
     public function and(CompositeSpecificationInterface $other): CompositeSpecificationInterface
     {
-        return new AndSpecification($this, $other);
+        return AndSpecification::create($this, $other);
     }
 
     public function or(CompositeSpecificationInterface $other): CompositeSpecificationInterface
     {
-        return new OrSpecification($this, $other);
+        return OrSpecification::create($this, $other);
     }
 
-    public function not(CompositeSpecificationInterface $other): CompositeSpecificationInterface
+    public function not(): CompositeSpecificationInterface
     {
-        return new NotSpecification($other);
+        return NotSpecification::create($this);
     }
 }

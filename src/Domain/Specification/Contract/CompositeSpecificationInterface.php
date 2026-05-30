@@ -6,13 +6,32 @@ namespace Bliszka\ShippingCostCalculator\Domain\Specification\Contract;
 
 use Bliszka\ShippingCostCalculator\Domain\Context\ContextInterface;
 
+/**
+ * @template TPayload of object
+ */
 interface CompositeSpecificationInterface
 {
+    /**
+     * @param ContextInterface<TPayload> $context
+     */
     public function isSatisfiedBy(ContextInterface $context): bool;
 
+    /**
+     * @param CompositeSpecificationInterface<TPayload> $other
+     *
+     * @return CompositeSpecificationInterface<TPayload>
+     */
     public function and(CompositeSpecificationInterface $other): CompositeSpecificationInterface;
 
+    /**
+     * @param CompositeSpecificationInterface<TPayload> $other
+     *
+     * @return CompositeSpecificationInterface<TPayload>
+     */
     public function or(CompositeSpecificationInterface $other): CompositeSpecificationInterface;
 
-    public function not(CompositeSpecificationInterface $other): CompositeSpecificationInterface;
+    /**
+     * @return CompositeSpecificationInterface<TPayload>
+     */
+    public function not(): CompositeSpecificationInterface;
 }
