@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace Bliszka\ShippingCostCalculator\Domain\Specification;
 
+use Bliszka\ShippingCostCalculator\Domain\Context\ContextPayloadInterface;
 use Bliszka\ShippingCostCalculator\Domain\Specification\Contract\CompositeSpecificationInterface;
 
 /**
- * @template TPayload of object
+ * @template TPayload of ContextPayloadInterface
  *
  * @implements CompositeSpecificationInterface<TPayload>
  */

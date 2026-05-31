@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Bliszka\ShippingCostCalculator\Domain\Specification\Contract;
 
 use Bliszka\ShippingCostCalculator\Domain\Context\ContextInterface;
+use Bliszka\ShippingCostCalculator\Domain\Context\ContextPayloadInterface;
 
 /**
- * @template TPayload of object
+ * @template TPayload of ContextPayloadInterface
  */
 interface CompositeSpecificationInterface
 {

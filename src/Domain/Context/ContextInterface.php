@@ -7,7 +7,7 @@ namespace Bliszka\ShippingCostCalculator\Domain\Context;
 use Bliszka\ShippingCostCalculator\Domain\ValueObject\RuleId;
 
 /**
- * @template TPayload of object
+ * @template TPayload of ContextPayloadInterface
  */
 interface ContextInterface
 {
