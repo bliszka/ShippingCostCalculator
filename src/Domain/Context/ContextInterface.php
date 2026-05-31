@@ -13,6 +13,15 @@ use Money\Money;
 interface ContextInterface
 {
     /**
+     * @param array<string> $appliedRules
+     */
+    public static function create(
+        ContextPayloadInterface $payload,
+        array $appliedRules,
+        Money $shippingCost,
+    ): static;
+
+    /**
      * @return TPayload
      */
     public function payload(): object;
