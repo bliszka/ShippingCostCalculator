@@ -2,7 +2,8 @@
   "name": "bliszka/shipping-cost-calculator",
   "version": "0.1-dev",
   "require": {
-    "php": "^8.5"
+    "php": "^8.5",
+    "moneyphp/money": "^4.9"
   },
   "require-dev": {
     "escapestudios/symfony2-coding-standard": "^3.18",
@@ -15,6 +16,11 @@
   "autoload": {
     "psr-4": {
       "Bliszka\\ShippingCostCalculator\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Bliszka\\ShippingCostCalculator\\Tests\\": "tests/"
     }
   },
   "authors": [
