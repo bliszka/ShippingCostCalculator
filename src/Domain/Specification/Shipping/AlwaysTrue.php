@@ -9,9 +9,7 @@ use Bliszka\ShippingCostCalculator\Domain\Context\ContextPayloadInterface;
 use Bliszka\ShippingCostCalculator\Domain\Specification\AbstractCompositeSpecification;
 
 /**
- * @template TPayload of ContextPayloadInterface
- *
- * @extends AbstractCompositeSpecification<TPayload>
+ * @extends AbstractCompositeSpecification<ContextPayloadInterface>
  */
 final class AlwaysTrue extends AbstractCompositeSpecification
 {
@@ -19,9 +17,9 @@ final class AlwaysTrue extends AbstractCompositeSpecification
     {
     }
 
-    public static function create(): static
+    public static function create(): self
     {
-        return new static();
+        return new self();
     }
 
     public function isSatisfiedBy(ContextInterface $context): bool
