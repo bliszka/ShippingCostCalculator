@@ -21,6 +21,11 @@ interface ContextInterface
         Money $shippingCost,
     ): static;
 
+    public function withAppliedRule(
+        RuleId $rule,
+        Money $shippingCost,
+    ): static;
+
     /**
      * @return TPayload
      */
