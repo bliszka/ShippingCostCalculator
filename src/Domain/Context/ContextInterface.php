@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Bliszka\ShippingCostCalculator\Domain\Context;
 
 use Bliszka\ShippingCostCalculator\Domain\ValueObject\RuleId;
+use Money\Money;
 
 /**
  * @template TPayload of ContextPayloadInterface
@@ -18,4 +19,6 @@ interface ContextInterface
 
     /** @return list<RuleId>  */
     public function appliedRules(): array;
+
+    public function shippingCost(): Money;
 }
