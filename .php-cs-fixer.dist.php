@@ -17,6 +17,7 @@ return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true)
     ->setRules([
         '@Symfony' => true,
+        'single_line_throw' => false,
         'declare_strict_types' => true,
         'array_push' => true,
         'logical_operators' => true,

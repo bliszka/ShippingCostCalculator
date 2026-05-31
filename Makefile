@@ -13,7 +13,7 @@ stop:
 	$(RUN) stop
 
 test:
-	$(RUN_EXEC) bin/phpunit --coverage-html code-coverage
+	$(RUN_EXEC) vendor/bin/phpunit --coverage-html code-coverage
 
 test-infection:
 	$(RUN_EXEC) vendor/bin/infection --threads=4
