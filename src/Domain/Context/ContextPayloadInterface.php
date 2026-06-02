@@ -21,4 +21,3 @@ interface ContextPayloadInterface
     /** @return list<string> */
     public function orderItems(): array;
 }
-

@@ -8,7 +8,7 @@ use Bliszka\ShippingCostCalculator\Domain\ValueObject\RuleId;
 use Money\Money;
 
 /**
- * @template TPayload of ContextPayloadInterface
+ * @template-covariant TPayload of ContextPayloadInterface
  */
 interface ContextInterface
 {
