@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Bliszka\ShippingCostCalculator\Domain\ValueObject;
 
-final readonly class Country
+final readonly class Country implements \Stringable
 {
     private function __construct(private string $value)
     {
@@ -22,5 +22,9 @@ final readonly class Country
     {
         return $this->value === $compareValue->value;
     }
-}
 
+    public function __toString(): string
+    {
+        return $this->value;
+    }
+}
