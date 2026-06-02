@@ -19,4 +19,3 @@ enum WeightUnit: string
         };
     }
 }
-

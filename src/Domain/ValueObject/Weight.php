@@ -17,9 +17,9 @@ final readonly class Weight
     /**
      * @param numeric-string $value
      */
-    public static function fromString(string $value, WeightUnit $unit): static
+    public static function fromString(string $value, WeightUnit $unit): self
     {
-        return new static(new Number($value), $unit);
+        return new self(new Number($value), $unit);
     }
 
     public function greaterThan(Weight $compare): bool
@@ -32,7 +32,34 @@ final readonly class Weight
         return 0 === $this->toBaseUnit()->compare($compare->toBaseUnit());
     }
 
-    private function toBaseUnit(): Number
+    public function subtract(Weight $subtrahend): self
+    {
+        $subtrahendInBaseUnit = $subtrahend->toBaseUnit();
+        $difference = $this->toBaseUnit()->sub($subtrahendInBaseUnit);
+
+        return new self(
+            $difference,
+            WeightUnit::Gram
+        );
+    }
+
+    public function divide(Weight $divisor): self
+    {
+        if ($divisor->equal(Weight::fromString('0', WeightUnit::Gram))) {
+            throw new \InvalidArgumentException('Invalid divisor value. Cannot divide by zero');
+        }
+        $divisorBaseUnit = $divisor->toBaseUnit();
+        $convertedBaseValue = $this->toBaseUnit();
+
+        $value = $convertedBaseValue->div($divisorBaseUnit);
+
+        return new self(
+            $value,
+            WeightUnit::Gram,
+        );
+    }
+
+    public function toBaseUnit(): Number
     {
         return $this->value->mul($this->unit->toBaseUnitMultiplier());
     }
