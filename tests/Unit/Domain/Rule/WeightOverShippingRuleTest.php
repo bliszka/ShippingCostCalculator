@@ -23,7 +23,7 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(WeightUnit::class)]
 #[UsesClass(WeightOver::class)]
 #[UsesClass(RuleId::class)]
-final class WeightOverShippingruleTest extends TestCase
+final class WeightOverShippingRuleTest extends TestCase
 {
     #[Test]
     public function itReturnRuleName(): void
@@ -31,7 +31,7 @@ final class WeightOverShippingruleTest extends TestCase
         $shippingRule = new WeightOverShippingRule(
             Weight::fromString('5', WeightUnit::Kilogram),
             Weight::fromString('1', WeightUnit::Kilogram),
-            Money::PLN('3')
+            Money::PLN('300')
         );
 
         $this->assertTrue(
@@ -47,19 +47,18 @@ final class WeightOverShippingruleTest extends TestCase
         $shippingRule = new WeightOverShippingRule(
             Weight::fromString('5', WeightUnit::Kilogram),
             Weight::fromString('1', WeightUnit::Kilogram),
-            Money::PLN('3')
+            Money::PLN('300')
         );
 
         $contextPaylod = $this->createStub(ContextPayloadInterface::class);
         $contextPaylod
-          ->method('orderWeight')
-          ->willReturn(Weight::fromString('10.3', WeightUnit::Kilogram))
+            ->method('orderWeight')
+            ->willReturn(Weight::fromString('10.3', WeightUnit::Kilogram))
         ;
 
-        $shippingContext = ShippingContext::create(
-            $contextPaylod,
-            [],
-            Money::PLN('10')
+        $shippingContext = $this->createShippingContext(
+            Weight::fromString('10.3', WeightUnit::Kilogram),
+            Money::PLN('1000')
         );
 
         $this->assertTrue($shippingRule->isApplicable($shippingContext));
@@ -71,12 +70,12 @@ final class WeightOverShippingruleTest extends TestCase
         $shippingRule = new WeightOverShippingRule(
             Weight::fromString('5', WeightUnit::Kilogram),
             Weight::fromString('1', WeightUnit::Kilogram),
-            Money::PLN('3')
+            Money::PLN('300')
         );
 
         $shippingContext = $this->createShippingContext(
             Weight::fromString('4.99', WeightUnit::Kilogram),
-            Money::PLN(10)
+            Money::PLN('1000')
         );
 
         $this->assertFalse($shippingRule->isApplicable($shippingContext));
@@ -88,7 +87,7 @@ final class WeightOverShippingruleTest extends TestCase
         $shippingRule = new WeightOverShippingRule(
             Weight::fromString('5', WeightUnit::Kilogram),
             Weight::fromString('1', WeightUnit::Kilogram),
-            Money::PLN('3')
+            Money::PLN('300')
         );
 
         $shippingContext = $this->createShippingContext(
@@ -104,16 +103,16 @@ final class WeightOverShippingruleTest extends TestCase
         $shippingRule = new WeightOverShippingRule(
             Weight::fromString('5', WeightUnit::Kilogram),
             Weight::fromString('1', WeightUnit::Kilogram),
-            Money::PLN('3')
+            Money::PLN('300')
         );
 
         $shippingContext = $this->createShippingContext(
             Weight::fromString('10.3', WeightUnit::Kilogram),
-            Money::PLN(10)
+            Money::PLN('1000')
         );
         $calculatedCost = $shippingRule->calculate($shippingContext);
 
-        $this->assertTrue($calculatedCost->equals(Money::PLN('28')));
+        $this->assertTrue($calculatedCost->equals(Money::PLN('2800')));
     }
 
     private function createShippingContext(Weight $orderWeight, Money $currentShippingCost): ShippingContext
