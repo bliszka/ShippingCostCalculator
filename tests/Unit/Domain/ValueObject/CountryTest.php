@@ -18,6 +18,7 @@ final class CountryTest extends TestCase
         $usa = Country::fromString('USA');
         $compareValue = Country::fromString('USA');
 
+        $this->assertSame('USA', (string) $compareValue);
         $this->assertTrue($usa->equals($compareValue));
     }
 
