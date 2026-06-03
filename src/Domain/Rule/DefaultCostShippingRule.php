@@ -17,7 +17,7 @@ use Money\Money;
  *
  * @implements ShippingCostRuleInterface<TPayload>
  */
-class DefaultShippingCostRule implements ShippingCostRuleInterface
+class DefaultCostShippingRule implements ShippingCostRuleInterface
 {
     protected Money $defaultShippingCost {
         set(Money $cost) {

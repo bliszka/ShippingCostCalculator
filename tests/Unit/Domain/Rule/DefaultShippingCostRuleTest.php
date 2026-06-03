@@ -6,7 +6,7 @@ namespace Bliszka\ShippingCostCalculator\Tests\Unit\Domain\Rule;
 
 use Bliszka\ShippingCostCalculator\Domain\Context\ContextInterface;
 use Bliszka\ShippingCostCalculator\Domain\Context\ContextPayloadInterface;
-use Bliszka\ShippingCostCalculator\Domain\Rule\DefaultShippingCostRule;
+use Bliszka\ShippingCostCalculator\Domain\Rule\DefaultCostShippingRule;
 use Bliszka\ShippingCostCalculator\Domain\Specification\Shipping\AlwaysTrue;
 use Bliszka\ShippingCostCalculator\Domain\ValueObject\Country;
 use Bliszka\ShippingCostCalculator\Domain\ValueObject\RuleId;
@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
-#[CoversClass(DefaultShippingCostRule::class)]
+#[CoversClass(DefaultCostShippingRule::class)]
 #[UsesClass(AlwaysTrue::class)]
 #[UsesClass(Country::class)]
 #[UsesClass(RuleId::class)]
@@ -27,7 +27,7 @@ final class DefaultShippingCostRuleTest extends TestCase
     #[Test]
     public function itReturnRuleName(): void
     {
-        $shippingRule = new DefaultShippingCostRule([], Money::PLN('3099'));
+        $shippingRule = new DefaultCostShippingRule([], Money::PLN('3099'));
 
         $this->assertShippingRuleId(
             $shippingRule,
@@ -38,7 +38,7 @@ final class DefaultShippingCostRuleTest extends TestCase
     #[Test]
     public function itRetrunTrue(): void
     {
-        $rule = new DefaultShippingCostRule([], Money::PLN('3099'));
+        $rule = new DefaultCostShippingRule([], Money::PLN('3099'));
 
         $context = $this->createStub(ContextInterface::class);
 
@@ -49,7 +49,7 @@ final class DefaultShippingCostRuleTest extends TestCase
     public function itReturnDefaultShippingCostForNotDefinedCountry(): void
     {
         $defaultValue = Money::PLN('3099');
-        $rule = new DefaultShippingCostRule([], $defaultValue);
+        $rule = new DefaultCostShippingRule([], $defaultValue);
 
         $payload = $this->createStub(ContextPayloadInterface::class);
         $payload
@@ -78,7 +78,7 @@ final class DefaultShippingCostRuleTest extends TestCase
             'USA' => Money::PLN('5000'),
         ];
 
-        $rule = new DefaultShippingCostRule($shippingCostMap, $defaultValue);
+        $rule = new DefaultCostShippingRule($shippingCostMap, $defaultValue);
 
         $context = $this->createShippingContext(Country::fromString('DE'));
 
