@@ -19,15 +19,15 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(IsDayOfWeek::class)]
 final class FridayOffShippingRuleTest extends TestCase
 {
+    use ShippingRuleAssertionTrait;
+
     #[Test]
     public function itReturnRuleName(): void
     {
         $shippingRule = new FridayOffShippingRule();
-
-        $this->assertTrue(
-            $shippingRule->ruleId()->equals(
-                RuleId::fromString('shipping.cost.friday-off')
-            )
+        $this->assertShippingRuleId(
+            $shippingRule,
+            RuleId::fromString('shipping.cost.friday-off')
         );
     }
 

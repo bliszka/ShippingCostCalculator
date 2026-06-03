@@ -18,7 +18,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(AbstractHalfPriceShippingRule::class)]
 #[UsesClass(RuleId::class)]
 #[UsesClass(AlwaysTrue::class)]
-final class HalfPriceShippingRuleTest extends TestCase
+final class AbstractHalfPriceShippingRuleTest extends TestCase
 {
     #[Test]
     public function itReturnHalfPriceOfShippingCost(): void

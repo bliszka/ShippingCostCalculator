@@ -25,6 +25,8 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(RuleId::class)]
 final class WeightOverShippingRuleTest extends TestCase
 {
+    use ShippingRuleAssertionTrait;
+
     #[Test]
     public function itReturnRuleName(): void
     {
@@ -34,10 +36,9 @@ final class WeightOverShippingRuleTest extends TestCase
             Money::PLN('300')
         );
 
-        $this->assertTrue(
-            $shippingRule->ruleId()->equals(
-                RuleId::fromString('shipping.weight.rule')
-            )
+        $this->assertShippingRuleId(
+            $shippingRule,
+            RuleId::fromString('shipping.weight.rule')
         );
     }
 

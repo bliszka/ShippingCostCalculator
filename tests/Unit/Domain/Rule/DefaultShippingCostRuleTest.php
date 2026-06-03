@@ -22,15 +22,16 @@ use PHPUnit\Framework\TestCase;
 #[UsesClass(RuleId::class)]
 final class DefaultShippingCostRuleTest extends TestCase
 {
+    use ShippingRuleAssertionTrait;
+
     #[Test]
     public function itReturnRuleName(): void
     {
         $shippingRule = new DefaultShippingCostRule([], Money::PLN('3099'));
 
-        $this->assertTrue(
-            $shippingRule->ruleId()->equals(
-                RuleId::fromString('shipping.cost.default')
-            )
+        $this->assertShippingRuleId(
+            $shippingRule,
+            RuleId::fromString('shipping.cost.default')
         );
     }
 
@@ -107,4 +108,3 @@ final class DefaultShippingCostRuleTest extends TestCase
         return $context;
     }
 }
-
