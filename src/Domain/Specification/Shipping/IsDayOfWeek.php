@@ -27,7 +27,7 @@ final class IsDayOfWeek extends AbstractCompositeSpecification
     {
         $payload = $context->payload();
 
-        $orderDayOfWeek = $payload->orderData()->format('l');
+        $orderDayOfWeek = $payload->orderDate()->format('l');
 
         return $this->dayOfWeek->value === $orderDayOfWeek;
     }

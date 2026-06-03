@@ -10,7 +10,7 @@ use Money\Money;
 
 interface ContextPayloadInterface
 {
-    public function orderData(): \DateTimeImmutable;
+    public function orderDate(): \DateTimeImmutable;
 
     public function orderWeight(): Weight;
 
