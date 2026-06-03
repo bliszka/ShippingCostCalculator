@@ -43,7 +43,9 @@ make start
 
 ### Symfony Bundle Integration
 
-> Documentation: _link placeholder_
+> Documentation:
+> [Symfony Bundle](https://symfony.com/doc/current/bundles.html)
+> [Service Container — instanceof](https://symfony.com/doc/current/service_container/tags.html#autoconfiguring-tags-with-instanceof)
 
 To integrate with Symfony, wrap this library in a bundle. Key points:
 
@@ -55,14 +57,14 @@ To integrate with Symfony, wrap this library in a bundle. Key points:
 ```yaml
 # services.yaml
 services:
-    _instanceof:
-        Bliszka\ShippingCostCalculator\Domain\Rule\Contract\ShippingCostRuleInterface:
-            tags:
-                - { name: shipping.rule }
+  _instanceof:
+    Bliszka\ShippingCostCalculator\Domain\Rule\Contract\ShippingCostRuleInterface:
+      tags:
+        - { name: shipping.rule }
 
-    App\Shipping\RuleFactory:
-        arguments:
-            - !tagged_iterator shipping.rule
+  App\Shipping\RuleFactory:
+    arguments:
+      - !tagged_iterator shipping.rule
 ```
 
 ```php
