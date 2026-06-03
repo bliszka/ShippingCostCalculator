@@ -81,4 +81,3 @@ final class WeightOverTest extends TestCase
         $this->assertFalse($spec->isSatisfiedBy($context));
     }
 }
-

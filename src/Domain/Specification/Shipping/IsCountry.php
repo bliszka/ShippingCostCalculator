@@ -30,4 +30,3 @@ final class IsCountry extends AbstractCompositeSpecification
         return $payload->shippingCountry()->equals($this->country);
     }
 }
-

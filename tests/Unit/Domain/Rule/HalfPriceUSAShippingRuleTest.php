@@ -75,4 +75,3 @@ final class HalfPriceUSAShippingRuleTest extends TestCase
         return $contextStub;
     }
 }
-
