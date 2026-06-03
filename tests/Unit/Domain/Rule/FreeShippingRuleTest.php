@@ -8,6 +8,7 @@ use Bliszka\ShippingCostCalculator\Domain\Context\ContextInterface;
 use Bliszka\ShippingCostCalculator\Domain\Context\ContextPayloadInterface;
 use Bliszka\ShippingCostCalculator\Domain\Rule\FreeShippingRule;
 use Bliszka\ShippingCostCalculator\Domain\Specification\AndSpecification;
+use Bliszka\ShippingCostCalculator\Domain\Specification\Contract\CompositeSpecificationInterface;
 use Bliszka\ShippingCostCalculator\Domain\Specification\NotSpecification;
 use Bliszka\ShippingCostCalculator\Domain\Specification\Shipping\IsCountry;
 use Bliszka\ShippingCostCalculator\Domain\Specification\Shipping\MoneyOver;
@@ -34,7 +35,7 @@ final class FreeShippingRuleTest extends TestCase
     public function itReturnRuleName(): void
     {
         $this->assertShippingRuleId(
-            new FreeShippingRule(),
+            new FreeShippingRule($this->ruleSpecification()),
             RuleId::fromString('shipping.cost.order-value.rule')
         );
     }
@@ -42,7 +43,10 @@ final class FreeShippingRuleTest extends TestCase
     #[Test]
     public function itShouldReturnTrueWhenRuleSpecificationIsFulfilled(): void
     {
-        $rule = new FreeShippingRule();
+        $rule = new FreeShippingRule(
+            $this->ruleSpecification()
+        );
+
         $contextStub = $this->createShippingContext(
             Money::PLN(46000),
             Country::fromString('PLN')
@@ -54,7 +58,10 @@ final class FreeShippingRuleTest extends TestCase
     #[Test]
     public function itShouldReturnFalseWhenCountrIsUSA(): void
     {
-        $rule = new FreeShippingRule();
+        $rule = new FreeShippingRule(
+            $this->ruleSpecification()
+        );
+
         $contextStub = $this->createShippingContext(
             Money::PLN(46000),
             Country::fromString('USA')
@@ -66,7 +73,10 @@ final class FreeShippingRuleTest extends TestCase
     #[Test]
     public function itShouldReturnFalseWhenOrderValueIsBelowThreshold(): void
     {
-        $rule = new FreeShippingRule();
+        $rule = new FreeShippingRule(
+            $this->ruleSpecification()
+        );
+
         $contextStub = $this->createShippingContext(
             Money::PLN(34000),
             Country::fromString('PLN')
@@ -78,7 +88,9 @@ final class FreeShippingRuleTest extends TestCase
     #[Test]
     public function itReturnShippingCostZeroWhenRuleIsApplicable(): void
     {
-        $rule = new FreeShippingRule();
+        $rule = new FreeShippingRule(
+            $this->ruleSpecification()
+        );
 
         $contextStub = $this->createShippingContext(
             Money::PLN(46000),
@@ -87,6 +99,18 @@ final class FreeShippingRuleTest extends TestCase
         $shippingCost = $rule->calculate($contextStub);
 
         $this->assertTrue(Money::PLN(0)->equals($shippingCost));
+    }
+
+    /**
+     * @return CompositeSpecificationInterface<ContextPayloadInterface>
+     */
+    private function ruleSpecification(): CompositeSpecificationInterface
+    {
+        $USA = Country::fromString('USA');
+
+        return MoneyOver::create(Money::PLN(40000))
+                ->and(IsCountry::create($USA)->not())
+        ;
     }
 
     /**
