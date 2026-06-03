@@ -9,6 +9,7 @@ use Bliszka\ShippingCostCalculator\Domain\Context\ContextPayloadInterface;
 use Bliszka\ShippingCostCalculator\Domain\Rule\DefaultShippingCostRule;
 use Bliszka\ShippingCostCalculator\Domain\Specification\Shipping\AlwaysTrue;
 use Bliszka\ShippingCostCalculator\Domain\ValueObject\Country;
+use Bliszka\ShippingCostCalculator\Domain\ValueObject\RuleId;
 use Money\Money;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
@@ -18,8 +19,21 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(DefaultShippingCostRule::class)]
 #[UsesClass(AlwaysTrue::class)]
 #[UsesClass(Country::class)]
+#[UsesClass(RuleId::class)]
 final class DefaultShippingCostRuleTest extends TestCase
 {
+    #[Test]
+    public function itReturnRuleName(): void
+    {
+        $shippingRule = new DefaultShippingCostRule([], Money::PLN('3099'));
+
+        $this->assertTrue(
+            $shippingRule->ruleId()->equals(
+                RuleId::fromString('shipping.cost.default')
+            )
+        );
+    }
+
     #[Test]
     public function itRetrunTrue(): void
     {
